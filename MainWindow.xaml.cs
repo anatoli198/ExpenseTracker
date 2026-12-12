@@ -14,12 +14,25 @@ namespace ExpenseTracker
     public partial class MainWindow : Window
     {
         private ExpenseService _service;
+
+
+        private string[] _categories = new string[]
+    {
+        "Еда",
+        "Транспорт",
+        "Жильё",
+        "Развлечения",
+        "Здоровье",
+        "Прочее"
+    };
         public MainWindow()
         {
-            InitializeComponent(); 
-
+            InitializeComponent();
+            ExpenseDatePicker.SelectedDate = DateTime.Today;
             _service = new ExpenseService();
-            ExpensesDataGrid.ItemsSource = _service.Expenses; 
+            ExpensesDataGrid.ItemsSource = _service.Expenses;
+            CategoryComboBox.ItemsSource = _categories;
+
             UpdateTotal(); 
         }
 
@@ -28,16 +41,41 @@ namespace ExpenseTracker
         {
             string title = TitleTextBox.Text;
             string amountText = AmountTextBox.Text;
-            string category = CategoryTextBox.Text;
+
+            if (CategoryComboBox.SelectedItem == null)
+            {
+                MessageBox.Show("Выберите категорию");
+                return;
+            }
+
+            string category = CategoryComboBox.SelectedItem.ToString();
+            DateTime? selectedDate = ExpenseDatePicker.SelectedDate;
+
+            if (CategoryComboBox.SelectedItem == null)
+            {
+                MessageBox.Show("Выберите категорию");
+                return;
+            }
+
+
+            if (!selectedDate.HasValue)
+            {
+                MessageBox.Show("Выберите дату");
+                return;
+            }
+
+            DateTime date = selectedDate.Value;
+
 
             if (decimal.TryParse(amountText, out decimal amount))
             {
-                _service.Add(title, amount, category); 
+                _service.Add(title, amount, category, date); 
 
 
                 TitleTextBox.Text = "";
                 AmountTextBox.Text = "";
-                CategoryTextBox.Text = "";
+                CategoryComboBox.SelectedIndex = -1;
+                ExpenseDatePicker.SelectedDate = DateTime.Today;
 
                 UpdateTotal(); 
             }

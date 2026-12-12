@@ -26,14 +26,14 @@ namespace ExpenseTracker
             }
         }
 
-        public void Add(string title, decimal amount, string category)
+        public void Add(string title, decimal amount, string category, DateTime date)
         {
             var expense = new Expense
             {
                 Title = title,
                 Amount = amount,
                 Category = category,
-                Date = System.DateTime.Today
+                Date = date
             };
 
             Expenses.Add(expense); 
