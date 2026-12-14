@@ -60,5 +60,6 @@ namespace ExpenseTracker
         {
             return Expenses.Sum(e => e.Amount);
         }
+        
     }
 }
